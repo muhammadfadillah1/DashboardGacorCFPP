@@ -1407,7 +1407,7 @@ function renderReport(){
  setHTML(metrics[4],par('34')+`${fmt(d.aux_34)} <small>MWh</small>`);
  setHTML(document.querySelector('[data-aux-val]'),par('tot')+`${fmt(d.aux_125+d.aux_34)} <small>MWh</small>`);
  const cons=selectAll('.data-table')[0]?.querySelectorAll('tr td:last-child')||[];
- document.querySelectorAll('[data-coal]').forEach(el=>{const k=el.dataset.coal;const v={coal2800_total:d.coal150_2800+d.coal380_2800,coal3200_total:d.coal150_3200+d.coal380_3200,coal4200_total:d.coal150_4200+d.coal380_4200,coal_total:d.coal_150+d.coal_380,stock_total:(+d.stock_2800||0)+(+d.stock_3200||0)+(+d.stock_4200||0)}[k]??d[k];setHTML(el,`${integer(v)}${['coal_150','coal_380','coal_total','stock_2800','stock_3200','stock_4200','stock_limestone','stock_total','raw_water'].includes(k)?' <small>ton</small>':''}${k==='raw_water'&&rawWaterEq(d)?' <small class="rw-eq">('+rawWaterEq(d)+')</small>':''}`)});
+ document.querySelectorAll('[data-coal]').forEach(el=>{const k=el.dataset.coal;const v={coal2800_total:d.coal150_2800+d.coal380_2800,coal3200_total:d.coal150_3200+d.coal380_3200,coal4200_total:d.coal150_4200+d.coal380_4200,coal_total:d.coal_150+d.coal_380,stock_total:(+d.stock_2800||0)+(+d.stock_3200||0)+(+d.stock_4200||0)}[k]??d[k];setHTML(el,`${k==='stock_limestone'?fmt(v,1):integer(v)}${['coal_150','coal_380','coal_total','stock_2800','stock_3200','stock_4200','stock_limestone','stock_total','raw_water'].includes(k)?' <small>ton</small>':''}${k==='raw_water'&&rawWaterEq(d)?' <small class="rw-eq">('+rawWaterEq(d)+')</small>':''}`)});
  const stocks=selectAll('.data-table')[1]?.querySelectorAll('tr td:last-child')||[];
  [d.stock_3200,d.stock_4200,d.stock_2800,d.stock_limestone].forEach((v,i)=>setHTML(stocks[i],`${integer(v)} <small>ton</small>`));
   const sccs=selectAll('.scc-figure');
@@ -1474,7 +1474,7 @@ Raw Water: ${integer(d.raw_water)} t${rawWaterEq(d)?' ('+rawWaterEq(d)+')':''}
 Stock 3200: ${integer(d.stock_3200)} t
 Stock 4200: ${integer(d.stock_4200)} t
 Stock 2800: ${integer(d.stock_2800)} t
-Stock Limestone: ${integer(d.stock_limestone)} t
+Stock Limestone: ${fmt(d.stock_limestone,1)} t
 
 *SPECIFIC COAL CONSUMPTION (OTOMATIS)*
 Unit 1-2-5 — Gross: ${sccFmt(calculateSCC(d).gross125)} | Nett: ${sccFmt(calculateSCC(d).net125)} kg/kWh
@@ -1838,9 +1838,9 @@ function applyCemsColors(){
  const cems=document.querySelectorAll('.cems-table');
  CH.forEach(([p,o,id],j)=>{
   const cells=cems[j]?.querySelectorAll('tr td:last-child')||[];
-  const mainInvalid=X.corr&&hasO2(o)&&X[o]>21;
+  const mainInvalid=X.corr&&hasO2(o)&&X[o]>=21;
   const hgKey='x_o2hg_'+id;
-  const hgInvalid=X.corr&&hasO2(hgKey)&&X[hgKey]>21;
+  const hgInvalid=X.corr&&hasO2(hgKey)&&X[hgKey]>=21;
   const vals=[displayed[p+'_so2'],displayed[p+'_nox'],displayed[p+'_part'],displayed[p+'_hg']];
   const names=['so2','nox','part','hg'];
   vals.forEach((v,i)=>{
@@ -1864,7 +1864,7 @@ function applyExtras(){
  if(box)box.innerHTML=L.map((t,i)=>'<div class="note-row"><span class="note-num">'+(i+1)+'</span><span>'+h(t)+'</span></div>').join('');
  if(aside)aside.style.display=L.length?'':'none';
 }
-function renderLime(){const el=document.querySelector('[data-lcons]');if(el)el.innerHTML=Number.isFinite(X.x_limestone_cons)?(integer(X.x_limestone_cons)+' <small>ton</small>'):'–'}
+function renderLime(){const el=document.querySelector('[data-lcons]');if(el)el.innerHTML=Number.isFinite(X.x_limestone_cons)?(fmt(X.x_limestone_cons,1)+' <small>ton</small>'):'–'}
 renderReport=function(){window.CFPP_STATUS_COLORS={1:X.status_color_u1||'green',2:X.status_color_u2||'green',3:X.status_color_u3||'green',4:X.status_color_u4||'green',5:X.status_color_u5||'green'};calc();withDisp(_rr);renderLime();labelHg();applyExtras();refreshTable();applyCemsColors();save()};
 getWAText=function(){const s=withDisp(_wa),L=noteList();return s.replace(/\n\n\*CATATAN\*[\s\S]*$/,L.length?'\n\n*CATATAN*\n'+L.map(t=>'- '+t).join('\n'):'')};
 window.addCemsNote=k=>{if(!Array.isArray(X[k]))X[k]=[];X[k].push('');build();setKb();renderReport();const a=host.querySelectorAll('input[data-group="'+k+'"]'),l=a[a.length-1];if(l){l.focus();l.scrollIntoView({block:'center'})}};
