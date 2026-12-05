@@ -1056,6 +1056,14 @@ body.poster-a4 .nx-barge .barge-grid{gap:1.5mm!important}
 .nx-unl .subpanel-title>span:first-child{font-size:13px;white-space:nowrap}
 .nx-unl .nx-date{font-size:10.5px;white-space:nowrap}
 }
+
+/* ===== v41 — jam Coal Unloaded (baris kedua header bila jam diisi) + label Limestone Feeding to Silo ===== */
+.nx-unl .subpanel-title.has-time{flex-wrap:wrap!important;row-gap:0!important;justify-content:flex-start!important}
+.nx-unl .subpanel-title.has-time #unloadPosterDate{flex:0 0 100%;text-align:left;font-size:11px;line-height:1.25;margin-top:1px}
+body.poster-a4 .nx-unl .subpanel-title.has-time{flex-wrap:wrap!important;row-gap:0!important}
+body.poster-a4 .nx-unl .subpanel-title.has-time #unloadPosterDate{flex:0 0 100%!important;font-size:5.8pt!important;line-height:1.2!important;margin-top:0!important}
+@media(max-width:700px){.nx-unl .subpanel-title.has-time #unloadPosterDate{font-size:12px}}
+.nx-cons .nx-st.lime:not(.stk) span{line-height:1.15;white-space:normal}
 </style>
 </head>
 <body>
@@ -1155,9 +1163,9 @@ body.poster-a4 .nx-barge .barge-grid{gap:1.5mm!important}
          <div class="nx-scc-tile t2"><div class="nx-scc-h">UNIT 3-4 <small>(380 MW)</small></div><div class="nx-scc-modes"><div class="scc-mode"><span class="mode-label">GROSS</span><strong class="scc-figure">0,586</strong><span class="mode-unit">kg/kWh</span></div><div class="scc-mode"><span class="mode-label">NETT</span><strong class="scc-figure">0,626</strong><span class="mode-unit">kg/kWh</span></div></div></div>
         </div>
        </div>
-       <div class="nx-cons" aria-label="Raw Water dan Limestone Consumption">
+       <div class="nx-cons" aria-label="Raw Water, Limestone Feeding to Silo dan Limestone Stock">
         <div class="nx-st rw"><span>Raw Water Cons.</span><b data-coal="raw_water">5.737 <small>ton</small></b></div>
-        <div class="nx-st lime"><span>Limestone Cons.</span><b data-lcons>–</b></div>
+        <div class="nx-st lime"><span>Limestone Feeding to Silo</span><b data-lcons>–</b></div>
         <div class="nx-st lime stk"><span>Limestone Stock</span><b data-coal="stock_limestone">306 <small>ton</small></b></div>
        </div>
       </div>
@@ -1267,57 +1275,57 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 'use strict';
 // Input sesuai file Excel yang diunggah; SCC Gross dan SCC Nett dihitung otomatis dari produksi dan konsumsi.
 const DEFAULT_DATA = {
-  "operation_date": "2026-10-31",
-  "operation_time": "07.24",
-  "production_date": "2026-10-30",
+  "operation_date": "2026-12-05",
+  "operation_time": "07.25",
+  "production_date": "2026-12-04",
   "production_period": "00.00–24.00",
-  "cems_date": "2026-10-31",
-  "cems_time": "07.39",
-  "load_total": 838.5,
-  "load_u1": 79.4,
-  "load_u2": 74.2,
-  "load_u3": 301.8,
-  "load_u4": 302.6,
-  "load_u5": 80.5,
+  "cems_date": "2026-12-05",
+  "cems_time": "10.53",
+  "load_total": 838.7,
+  "load_u1": 115.5,
+  "load_u2": 0,
+  "load_u3": 306.5,
+  "load_u4": 303.7,
+  "load_u5": 113.0,
   "status_u1": "Normal Operation",
-  "status_u2": "Normal Operation",
+  "status_u2": "Maintenance Outage",
   "status_u3": "Normal Operation",
   "status_u4": "Normal Operation",
   "status_u5": "Normal Operation",
-  "gross_125": 4692.0,
-  "aux_125": 388.5,
-  "gross_34": 15435.5,
-  "aux_34": 1002.9,
+  "gross_125": 5956.66,
+  "aux_125": 621.14,
+  "gross_34": 14249.4,
+  "aux_34": 737.4,
   "coal150_2800": 0,
-  "coal150_3200": 3543,
-  "coal150_4200": 1065,
+  "coal150_3200": 5103,
+  "coal150_4200": 0,
   "coal380_2800": 0,
   "coal380_3200": 0,
-  "coal380_4200": 7978,
-  "coal_150": 4608,
-  "coal_380": 7978,
-  "raw_water": 5737,
-  "stock_3200": 34097,
-  "stock_4200": 86954,
-  "stock_2800": 7700,
-  "stock_limestone": 306,
-  "cems150_so2": 310.25,
-  "cems150_nox": 79.89,
-  "cems150_part": 28.93,
-  "cems150_hg": 0.00161,
-  "cems150_flow": 427618,
-  "cems380_so2": 34.17,
-  "cems380_nox": 134.11,
-  "cems380_part": 38.61,
-  "cems380_hg": 0.00011,
-  "cems380_flow": 2136698,
+  "coal380_4200": 7940,
+  "coal_150": 5103,
+  "coal_380": 7940,
+  "raw_water": 5855,
+  "stock_3200": 33319.4,
+  "stock_4200": 62982.4,
+  "stock_2800": 22576.4,
+  "stock_limestone": 879,
+  "cems150_so2": 147.87,
+  "cems150_nox": 97.67,
+  "cems150_part": 41.92,
+  "cems150_hg": 0.00026,
+  "cems150_flow": 551876,
+  "cems380_so2": 36.4,
+  "cems380_nox": 126.96,
+  "cems380_part": 0,
+  "cems380_hg": 0.00019,
+  "cems380_flow": 2096850,
   "cems5_so2": "N/A",
   "cems5_nox": "N/A",
   "cems5_part": "N/A",
   "cems5_hg": "N/A",
   "cems5_flow": "N/A",
-  "note_limestone": "SO2 Chimney 2 × 150 MW tinggi karena stok limestone terbatas.",
-  "note_cems5": "CEMS Unit #5 belum tersedia, menunggu sparepart."
+  "note_limestone": "On November 28, 2026, all unit 150MW (#1, #2 & #5) used coal blending with GAR 2800 & 3200",
+  "note_cems5": "Limestone stock 2.660 ton's still stored at General Warehouse"
 };
 let reportData = {...DEFAULT_DATA};
 // Baku mutu emisi PLTU baru (COD > 2020) — PermenLHK No.15/2019, mg/Nm³
@@ -1670,7 +1678,7 @@ const SECS=[
 ['IDENTITAS',[['date','operation_date','Tanggal operation status','tgl'],['txt','operation_time','Jam operation status','WITA'],['date','production_date','Tanggal periode produksi','tgl'],['txt','production_period','Periode produksi','WITA'],['date','cems_date','Tanggal CEMS','tgl'],['txt','cems_time','Jam CEMS','WITA']]],
 ['OPERASI',[1,2,3,4,5].map(i=>['num','load_u'+i,'Beban Unit #'+i,'MW']).concat([['calc','load_total','Total CFPP Load','MW','Σ beban U#1–U#5']],[1,2,3,4,5].map(i=>['st','status_u'+i,'Status Unit #'+i,'status']))],
 ['PRODUKSI',[['num','gross_125','Gross Production Unit 1-2-5','MWh'],['num','aux_125','Aux Power Unit 1-2-5','MWh'],['calc','net_125','Nett Unit 1-2-5','MWh','Gross − Aux'],['num','gross_34','Gross Production Unit 3-4','MWh'],['num','aux_34','Aux Power Unit 3-4','MWh'],['calc','net_34','Nett Unit 3-4','MWh','Gross − Aux'],['calc','gross_tot','Gross Total CFPP','MWh','Σ Gross'],['calc','aux_tot','Aux Total CFPP','MWh','Σ Aux'],['calc','aux_pct_125','Aux % Unit 1-2-5','%','Aux ÷ Gross'],['calc','aux_pct_34','Aux % Unit 3-4','%','Aux ÷ Gross'],['calc','aux_pct_tot','Aux % Total CFPP','%','Aux Total ÷ Gross Total'],['calc','net_tot','Nett Total CFPP','MWh','Gross − Aux']]],
-['KONSUMSI BATUBARA PER GAR & STOK',[[ 'num','coal150_2800','Unit 1-2-5 — Coal GAR 2800','ton'],['num','coal150_3200','Unit 1-2-5 — Coal GAR 3200','ton'],['num','coal150_4200','Unit 1-2-5 — Coal GAR 4200','ton'],['calc','coal_150','Total Coal Unit 1-2-5','ton','GAR 2800 + 3200 + 4200'],['num','coal380_2800','Unit 3-4 — Coal GAR 2800','ton'],['num','coal380_3200','Unit 3-4 — Coal GAR 3200','ton'],['num','coal380_4200','Unit 3-4 — Coal GAR 4200','ton'],['calc','coal_380','Total Coal Unit 3-4','ton','GAR 2800 + 3200 + 4200'],['calc','coal_tot','Total Coal Consumption','ton','Total semua unit dan GAR'],['num','raw_water','Raw Water Consumption','ton'],['num','stock_2800','Stock Coal GAR 2800','ton'],['num','stock_3200','Stock Coal GAR 3200','ton'],['num','stock_4200','Stock Coal GAR 4200','ton'],['calc','stock_tot','Total Stock Coal','ton','GAR 2800 + 3200 + 4200'],['num','stock_limestone','Stock Limestone','ton'],['opt','x_limestone_cons','Limestone Cons. — konsumsi di hari produksi (kosongkan jika belum ada data)','ton']]],
+['KONSUMSI BATUBARA PER GAR & STOK',[[ 'num','coal150_2800','Unit 1-2-5 — Coal GAR 2800','ton'],['num','coal150_3200','Unit 1-2-5 — Coal GAR 3200','ton'],['num','coal150_4200','Unit 1-2-5 — Coal GAR 4200','ton'],['calc','coal_150','Total Coal Unit 1-2-5','ton','GAR 2800 + 3200 + 4200'],['num','coal380_2800','Unit 3-4 — Coal GAR 2800','ton'],['num','coal380_3200','Unit 3-4 — Coal GAR 3200','ton'],['num','coal380_4200','Unit 3-4 — Coal GAR 4200','ton'],['calc','coal_380','Total Coal Unit 3-4','ton','GAR 2800 + 3200 + 4200'],['calc','coal_tot','Total Coal Consumption','ton','Total semua unit dan GAR'],['num','raw_water','Raw Water Consumption','ton'],['num','stock_2800','Stock Coal GAR 2800','ton'],['num','stock_3200','Stock Coal GAR 3200','ton'],['num','stock_4200','Stock Coal GAR 4200','ton'],['calc','stock_tot','Total Stock Coal','ton','GAR 2800 + 3200 + 4200'],['num','stock_limestone','Stock Limestone','ton'],['opt','x_limestone_cons','Limestone Feeding to Silo — di hari produksi (kosongkan jika belum ada data)','ton']]],
 ['SCC & CAPACITY FACTOR (otomatis)',[['calc','scc125g','SCC Gross Unit 1-2-5','kg/kWh','Coal ÷ Gross'],['calc','scc125n','SCC Nett Unit 1-2-5','kg/kWh','Coal ÷ (Gross − Aux)'],['calc','scc34g','SCC Gross Unit 3-4','kg/kWh','Coal ÷ Gross'],['calc','scc34n','SCC Nett Unit 3-4','kg/kWh','Coal ÷ (Gross − Aux)'],['calc','cf125','CF Unit 1-2-5 (450 MW)','%','Gross ÷ (kapasitas × 24 jam)'],['calc','cf34','CF Unit 3-4 (760 MW)','%','Gross ÷ (kapasitas × 24 jam)'],['calc','cfTot','CF Total CFPP (1.210 MW)','%','Gross ÷ (kapasitas × 24 jam)']]],
 ['KOREKSI O₂ — REFERENSI',[['opt','x_o2ref','O₂ referensi (PLTU batubara = 7%)','%']]],
 ['CEMS CHIMNEY 2×150 MW',cems('cems150').concat(o2rows('150'),[['cnote','cems_notes_150','Catatan Chimney 150 MW'],['chk','show_cems_note_150','Tampilkan catatan Chimney 150 MW'],['chk','normal_cems_150','Semua Parameter di Bawah Ambang Batas — Chimney 150 MW']])],
@@ -1681,7 +1689,7 @@ const SECS=[
 ['CATATAN',[['long','note_limestone','Catatan 1'],['long','note_cems5','Catatan 2'],['xnotes']]]
 ];
 const host=document.getElementById('inpBody');
-const X={status_color_u1:'green',status_color_u2:'green',status_color_u3:'green',status_color_u4:'green',status_color_u5:'green',x_o2ref:7,x_limestone_cons:null,x_o2_150:null,x_o2_380:null,x_o2_5:null,x_o2hg_150:null,x_o2hg_380:null,x_o2hg_5:null,corr:true,x_warn:true,show_cems_note_150:true,show_cems_note_380:false,show_cems_note_5:false,normal_cems_150:false,normal_cems_380:false,normal_cems_5:false,cems_notes_150:['⚠ Catatan: Limestone stock is limited'],cems_notes_380:[],cems_notes_5:[],cems_note_150:'⚠ Catatan: Limestone stock is limited',cems_note_380:'',cems_note_5:'',notes_extra:[]};
+const X={status_color_u1:'green',status_color_u2:'yellow',status_color_u3:'green',status_color_u4:'green',status_color_u5:'green',x_o2ref:7,x_limestone_cons:null,x_o2_150:null,x_o2_380:null,x_o2_5:null,x_o2hg_150:null,x_o2hg_380:null,x_o2hg_5:null,corr:true,x_warn:true,show_cems_note_150:false,show_cems_note_380:false,show_cems_note_5:false,normal_cems_150:true,normal_cems_380:true,normal_cems_5:false,cems_notes_150:[],cems_notes_380:[],cems_notes_5:[],cems_note_150:'',cems_note_380:'',cems_note_5:'',notes_extra:[]};
 
 function normTok(t){
  if(t.includes(',')&&t.includes('.'))return t.replace(/\./g,'').replace(',','.');
@@ -1710,11 +1718,13 @@ function build(){
     return;
    }
    if(ty==='unloadcoal'){
-    const _u=bargeData.unload||{ton:'',date:''};
+    const _u=bargeData.unload||{ton:'',date:'',time:''};
     n++;
     t+='<tr class="barge-unload-row"><td class="rn">'+n+'</td><td class="pl">Coal Unloaded</td><td><input inputmode="decimal" aria-label="Jumlah unloaded coal" placeholder="Jumlah unloaded (mis. 13.746 atau 1.250,5)" value="'+escBarge(_u.ton||'')+'" oninput="updateBargeUnload(\'ton\',this.value)" onblur="fixUnloadTon(this)"></td><td class="un">ton</td></tr>';
     n++;
     t+='<tr class="barge-unload-row"><td class="rn">'+n+'</td><td class="pl">Tanggal Coal Unloaded</td><td><input type="date" aria-label="Tanggal Coal Unloaded" value="'+escBarge(_u.date||'')+'" oninput="updateBargeUnload(\'date\',this.value)" onchange="updateBargeUnload(\'date\',this.value)"></td><td class="un">tgl</td></tr>';
+    n++;
+    t+='<tr class="barge-unload-row"><td class="rn">'+n+'</td><td class="pl">Jam Coal Unloaded</td><td><input type="time" aria-label="Jam Coal Unloaded" value="'+escBarge(_u.time||'')+'" oninput="updateBargeUnload(\'time\',this.value)" onchange="updateBargeUnload(\'time\',this.value)"></td><td class="un">WITA</td></tr>';
     return;
    }
    if(ty==='barge'){
@@ -1949,9 +1959,10 @@ window.downloadPosterPNG=downloadPosterPNG;
 /* Coal Barge Status */
 const BARGE_KEY='cfpp_coal_barge_status_v1';
 const BARGE_TYPES=[['unloading','UNLOADING'],['anchorage','ANCHORAGE'],['sailing','SAILING']];
-let bargeData={date:'',time:'',unload:{ton:'',date:''},unloading:[],anchorage:[],sailing:[]};
+const _bg=c=>({name:'',cargo:'GAR '+c,ton:''});
+let bargeData={date:'2026-12-05',time:'08:11',unload:{ton:'21955,05',date:'2026-12-04',time:''},unloading:[2800,4200].map(_bg),anchorage:[3200,4200].map(_bg),sailing:[2800,3200,4200,4200,4200].map(_bg)};
 function escBarge(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function loadBarges(){try{const d=JSON.parse(localStorage.getItem(BARGE_KEY)||'null');if(d&&typeof d==='object'){bargeData.date=String(d.date||'');bargeData.time=String(d.time||'');{const u=(d.unload&&typeof d.unload==='object')?d.unload:{};bargeData.unload={ton:String(u.ton||''),date:String(u.date||String(u.from||'').slice(0,10))}}BARGE_TYPES.forEach(([k])=>bargeData[k]=Array.isArray(d[k])?d[k]:[])}}catch(e){}}
+function loadBarges(){try{const d=JSON.parse(localStorage.getItem(BARGE_KEY)||'null');if(d&&typeof d==='object'){bargeData.date=String(d.date||'');bargeData.time=String(d.time||'');{const u=(d.unload&&typeof d.unload==='object')?d.unload:{};bargeData.unload={ton:String(u.ton||''),date:String(u.date||String(u.from||'').slice(0,10)),time:String(u.time||'')}}BARGE_TYPES.forEach(([k])=>bargeData[k]=Array.isArray(d[k])?d[k]:[])}}catch(e){}}
 function saveBarges(){try{localStorage.setItem(BARGE_KEY,JSON.stringify(bargeData))}catch(e){console.warn('Penyimpanan lokal tidak tersedia:',e)}renderBarges()}
 function tonBarge(v){const n=Number(String(v??'').replace(/[^0-9.-]/g,''));return Number.isFinite(n)&&n>0?n.toLocaleString('id-ID')+' ton':'-'}
 function syncBargeDateTimeFromInputs(){const d=document.querySelector('.barge-date-row input[type=date]');const t=document.querySelector('.barge-time-row input[type=time]');if(d&&d.value!==bargeData.date)bargeData.date=String(d.value||'');if(t&&t.value!==bargeData.time)bargeData.time=String(t.value||'');try{localStorage.setItem(BARGE_KEY,JSON.stringify(bargeData))}catch(e){}}
@@ -1960,9 +1971,9 @@ function bargeGarParts(arr){const m=new Map();let none=0;(arr||[]).forEach(x=>{c
 function bargeGarHtml(arr){const p=bargeGarParts(arr);return '<div class="barge-gar">'+(p.length?p.map(([k,n])=>'<span class="gar-chip">'+escBarge(k)+'<b>\u00d7'+n+'</b></span>').join(''):'<span class="gar-none">\u2013</span>')+'</div>'}
 function renderBarges(){renderUnloaded();syncBargeDateDisplay();const grid=document.getElementById('bargeStatusGrid');if(!grid)return;const _cards=BARGE_TYPES.map(([k,label])=>{const a=bargeData[k]||[];return '<div class="barge-card '+(k==='anchorage'?'anchor':k==='sailing'?'sailing':'')+'"><div class="barge-card-head"><div class="barge-card-title">'+label+'</div></div><div class="barge-total-only">'+a.length+'<small> kapal</small></div>'+bargeGarHtml(a)+'</div>'});grid.innerHTML=_cards.join('')}
 function fmtBargeDT(v){const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(v||''));return m?m[3]+'/'+m[2]+'/'+m[1]+' '+m[4]+'.'+m[5]:''}
-function renderUnloaded(){const g=document.getElementById('unloadStatusGrid');if(!g)return;const u=bargeData.unload||{};const n=ev(u.ton);const has=String(u.ton||'').trim()!==''&&Number.isFinite(n);g.innerHTML='<div class="barge-card unload"><div class="barge-total-only">'+(has?n.toLocaleString('id-ID',{maximumFractionDigits:2}):'-')+'<small> ton</small></div></div>';const de=document.getElementById('unloadPosterDate');if(de)de.textContent=u.date?('▣  '+showDate(u.date)):'Belum diisi'}
+function renderUnloaded(){const g=document.getElementById('unloadStatusGrid');if(!g)return;const u=bargeData.unload||{};const n=ev(u.ton);const has=String(u.ton||'').trim()!==''&&Number.isFinite(n);g.innerHTML='<div class="barge-card unload"><div class="barge-total-only">'+(has?n.toLocaleString('id-ID',{maximumFractionDigits:2}):'-')+'<small> ton</small></div></div>';const de=document.getElementById('unloadPosterDate');if(de){const tm=u.time?(String(u.time).replace(':','.')+' WITA'):'';const parts=[];if(u.date)parts.push('▣  '+showDate(u.date));if(tm)parts.push((u.date?'':'▣  ')+tm);de.textContent=parts.length?parts.join('  |  '):'Belum diisi';if(de.parentElement)de.parentElement.classList.toggle('has-time',!!tm)}}
 function fixUnloadTon(el){const t=String(el.value||'').trim();if(!t){el.classList.remove('bad');return}const v=ev(t);if(Number.isFinite(v)&&v>=0){el.classList.remove('bad');el.value=numStr(v);updateBargeUnload('ton',el.value)}else el.classList.add('bad')}
-function updateBargeUnload(f,v){if(!bargeData.unload)bargeData.unload={ton:'',date:''};bargeData.unload[f]=String(v||'');saveBarges()}
+function updateBargeUnload(f,v){if(!bargeData.unload)bargeData.unload={ton:'',date:'',time:''};bargeData.unload[f]=String(v||'');saveBarges()}
 function renderBargeEditor(){const el=document.getElementById('bargeEditorBody');if(!el)return;el.innerHTML=BARGE_TYPES.map(([k,label])=>'<div class="barge-editor-group"><div class="barge-editor-title"><span>'+label+' • '+bargeData[k].length+' kapal</span><button class="barge-add" type="button" onclick="addBarge(\''+k+'\')">＋ Tambah Kapal</button></div>'+(bargeData[k].length?bargeData[k].map((x,i)=>'<div class="barge-edit-row"><input aria-label="Nama kapal" placeholder="Nama kapal" value="'+escBarge(x.name)+'" oninput="updateBarge(\''+k+'\','+i+',\'name\',this.value)"><input aria-label="Jenis muatan" placeholder="Coal GAR 4200" value="'+escBarge(x.cargo)+'" oninput="updateBarge(\''+k+'\','+i+',\'cargo\',this.value)"><input aria-label="Tonase" inputmode="decimal" placeholder="7500" value="'+escBarge(x.ton)+'" oninput="updateBarge(\''+k+'\','+i+',\'ton\',this.value)"><button class="barge-remove" type="button" onclick="removeBarge(\''+k+'\','+i+')" title="Hapus kapal">✕</button></div>').join(''):'<div class="barge-empty">Belum ada kapal. Klik Tambah Kapal.</div>')+'</div>').join('')}
 function openBargeEditor(){renderBargeEditor()}
 function closeBargeEditor(){}
