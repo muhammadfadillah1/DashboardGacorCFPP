@@ -1671,6 +1671,7 @@ renderReport();
 <script>
 (function(){
 'use strict';
+try{if(localStorage.getItem('cfpp_defaults_ver')!=='20261205'){['cfpp_daily_input_v1','cfpp_daily_input_v1_x','cfpp_coal_barge_status_v1'].forEach(k=>localStorage.removeItem(k));localStorage.setItem('cfpp_defaults_ver','20261205')}}catch(e){}
 const KEY='cfpp_daily_input_v1',ST=['Normal Operation','Standby','Shutdown','Maintenance','Derating'];
 const cems=p=>[['SO₂ terukur','so2','mg/Nm³'],['NOx terukur','nox','mg/Nm³'],['Partikulat terukur','part','mg/Nm³'],['Mercury terukur','hg','µg/Nm³'],['Flow rate','flow','Nm³/h']].map(([l,m,u])=>[p==='cems5'?'na':'num',p+'_'+m,l,u,m==='hg'?'poster tampil dalam mg/Nm³ (÷ 1000)':undefined]);
 const o2rows=s=>[['opt','x_o2_'+s,'O₂ terukur parameter lain (analyzer SO₂/NOx/Partikulat)','%'],['calc','fk'+s,'Faktor koreksi O₂ parameter lain','×','(21 − O₂ref) ÷ (21 − O₂ukur)'],['opt','x_o2hg_'+s,'O₂ terukur Mercury (analyzer Hg terpisah)','%'],['calc','fkhg'+s,'Faktor koreksi O₂ Mercury','×','(21 − O₂ref) ÷ (21 − O₂ukur Hg)'],['calc','so2c'+s,'SO₂ terkoreksi','mg/Nm³','SO₂ × faktor O₂ parameter lain'],['calc','noxc'+s,'NOx terkoreksi','mg/Nm³','NOx × faktor O₂ parameter lain'],['calc','partc'+s,'Partikulat terkoreksi','mg/Nm³','Partikulat × faktor O₂ parameter lain'],['calc','hgc'+s,'Mercury terkoreksi','mg/Nm³','Hg × faktor O₂ analyzer Mercury']];
@@ -1690,6 +1691,7 @@ const SECS=[
 ];
 const host=document.getElementById('inpBody');
 const X={status_color_u1:'green',status_color_u2:'yellow',status_color_u3:'green',status_color_u4:'green',status_color_u5:'green',x_o2ref:7,x_limestone_cons:null,x_o2_150:null,x_o2_380:null,x_o2_5:null,x_o2hg_150:null,x_o2hg_380:null,x_o2hg_5:null,corr:true,x_warn:true,show_cems_note_150:false,show_cems_note_380:false,show_cems_note_5:false,normal_cems_150:true,normal_cems_380:true,normal_cems_5:false,cems_notes_150:[],cems_notes_380:[],cems_notes_5:[],cems_note_150:'',cems_note_380:'',cems_note_5:'',notes_extra:[]};
+const X0=JSON.parse(JSON.stringify(X));
 
 function normTok(t){
  if(t.includes(',')&&t.includes('.'))return t.replace(/\./g,'').replace(',','.');
@@ -1900,8 +1902,8 @@ host.addEventListener('paste',e=>{
 window.toggleInput=()=>document.body.classList.toggle('inp-open');
 window.quickJPG=async()=>{posterJPGBlob=null;await downloadPosterPNG();if(posterJPGBlob)savePosterJPG()};
 window.resetInput=()=>{
- if(!confirm('Kembalikan semua isian ke data contoh awal?'))return;
- reportData={...DEFAULT_DATA};try{localStorage.removeItem(KEY)}catch(e){}renderReport();
+ if(!confirm('Kembalikan semua isian ke data default awal?'))return;
+ reportData={...DEFAULT_DATA};Object.keys(X0).forEach(k=>{X[k]=JSON.parse(JSON.stringify(X0[k]))});bargeData=JSON.parse(BD0);try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'_x');localStorage.removeItem(BARGE_KEY)}catch(e){}build();renderReport();renderBarges();
 };
 let kb=matchMedia('(pointer:coarse)').matches?'decimal':'text';
 function setKb(){host.querySelectorAll('input[data-kind=num],input[data-kind=na],input[data-kind=opt]').forEach(i=>i.setAttribute('inputmode',kb));const b=document.getElementById('inpKb');if(b)b.textContent=kb==='decimal'?'⌨ Angka':'⌨ Rumus'}
@@ -1961,6 +1963,7 @@ const BARGE_KEY='cfpp_coal_barge_status_v1';
 const BARGE_TYPES=[['unloading','UNLOADING'],['anchorage','ANCHORAGE'],['sailing','SAILING']];
 const _bg=c=>({name:'',cargo:'GAR '+c,ton:''});
 let bargeData={date:'2026-12-05',time:'08:11',unload:{ton:'21955,05',date:'2026-12-04',time:''},unloading:[2800,4200].map(_bg),anchorage:[3200,4200].map(_bg),sailing:[2800,3200,4200,4200,4200].map(_bg)};
+const BD0=JSON.stringify(bargeData);
 function escBarge(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function loadBarges(){try{const d=JSON.parse(localStorage.getItem(BARGE_KEY)||'null');if(d&&typeof d==='object'){bargeData.date=String(d.date||'');bargeData.time=String(d.time||'');{const u=(d.unload&&typeof d.unload==='object')?d.unload:{};bargeData.unload={ton:String(u.ton||''),date:String(u.date||String(u.from||'').slice(0,10)),time:String(u.time||'')}}BARGE_TYPES.forEach(([k])=>bargeData[k]=Array.isArray(d[k])?d[k]:[])}}catch(e){}}
 function saveBarges(){try{localStorage.setItem(BARGE_KEY,JSON.stringify(bargeData))}catch(e){console.warn('Penyimpanan lokal tidak tersedia:',e)}renderBarges()}
