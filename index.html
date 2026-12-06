@@ -1149,6 +1149,19 @@ body.poster-a4 .nx-cf-tile .nx-cf-label small{font-size:9.8px!important}
 body.poster-a4 .notes{grid-template-columns:23% 1fr!important}
 body.poster-a4 .notes-text{font-size:11.4px!important}
 body.poster-a4 .notes-text .note-row>span:last-child{font-weight:600!important}
+
+/* ===== v49 — Catatan Penting jauh lebih besar + bold (hanya tampilan layar/poster, A4 tidak berubah) ===== */
+@media screen and (min-width:701px){
+ .notes{grid-template-columns:150px 1fr!important;gap:10px!important;align-items:center!important;padding-top:14px!important;padding-bottom:14px!important}
+ .notes-label{font-size:19px!important;font-weight:800!important;line-height:1.15!important}
+ .notes-text{font-size:22px!important;line-height:1.25!important}
+ .notes-text .note-row{gap:12px!important;padding:3px 0!important;align-items:flex-start!important}
+ .notes-text .note-row>span:last-child{font-weight:700!important}
+ .notes-text .note-num{flex:0 0 auto!important;width:30px!important;height:30px!important;min-width:30px!important;font-size:17px!important;line-height:30px!important}
+}
+@media screen and (min-width:701px){
+ .barge-gar .gar-chip{padding:1px 6px!important}
+}
 </style>
 </head>
 <body>
