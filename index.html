@@ -1166,6 +1166,8 @@ body.poster-a4 .notes-text .note-row>span:last-child{font-weight:600!important}
 @media screen and (min-width:701px){
  .nx-cf-units{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr) 2px minmax(0,1.25fr) minmax(0,1.25fr)!important}
 }
+
+#unloadPosterDate .ul{display:block;white-space:nowrap;line-height:1.15!important}
 </style>
 </head>
 <body>
@@ -1822,13 +1824,17 @@ function build(){
     return;
    }
    if(ty==='unloadcoal'){
-    const _u=bargeData.unload||{ton:'',date:'',time:''};
+    const _u=bargeData.unload||{ton:'',date:'',time:'',date2:'',time2:''};
     n++;
     t+='<tr class="barge-unload-row"><td class="rn">'+n+'</td><td class="pl">Coal Unloaded</td><td><input inputmode="decimal" aria-label="Jumlah unloaded coal" placeholder="Jumlah unloaded (mis. 13.746 atau 1.250,5)" value="'+escBarge(_u.ton||'')+'" oninput="updateBargeUnload(\'ton\',this.value)" onblur="fixUnloadTon(this)"></td><td class="un">ton</td></tr>';
     n++;
-    t+='<tr class="barge-unload-row"><td class="rn">'+n+'</td><td class="pl">Tanggal Coal Unloaded</td><td><input type="date" aria-label="Tanggal Coal Unloaded" value="'+escBarge(_u.date||'')+'" oninput="updateBargeUnload(\'date\',this.value)" onchange="updateBargeUnload(\'date\',this.value)"></td><td class="un">tgl</td></tr>';
+    t+='<tr class="barge-unload-row"><td class="rn">'+n+'</td><td class="pl">Mulai &mdash; Tanggal</td><td><input type="date" aria-label="Tanggal mulai Coal Unloaded" value="'+escBarge(_u.date||'')+'" oninput="updateBargeUnload(\'date\',this.value)" onchange="updateBargeUnload(\'date\',this.value)"></td><td class="un">tgl</td></tr>';
     n++;
-    t+='<tr class="barge-unload-row"><td class="rn">'+n+'</td><td class="pl">Jam Coal Unloaded</td><td><input type="time" aria-label="Jam Coal Unloaded" value="'+escBarge(_u.time||'')+'" oninput="updateBargeUnload(\'time\',this.value)" onchange="updateBargeUnload(\'time\',this.value)"></td><td class="un">WITA</td></tr>';
+    t+='<tr class="barge-unload-row"><td class="rn">'+n+'</td><td class="pl">Mulai &mdash; Jam</td><td><input type="time" aria-label="Jam mulai Coal Unloaded" value="'+escBarge(_u.time||'')+'" oninput="updateBargeUnload(\'time\',this.value)" onchange="updateBargeUnload(\'time\',this.value)"></td><td class="un">WITA</td></tr>';
+    n++;
+    t+='<tr class="barge-unload-row"><td class="rn">'+n+'</td><td class="pl">Selesai &mdash; Tanggal</td><td><input type="date" aria-label="Tanggal selesai Coal Unloaded" value="'+escBarge(_u.date2||'')+'" oninput="updateBargeUnload(\'date2\',this.value)" onchange="updateBargeUnload(\'date2\',this.value)"></td><td class="un">tgl</td></tr>';
+    n++;
+    t+='<tr class="barge-unload-row"><td class="rn">'+n+'</td><td class="pl">Selesai &mdash; Jam</td><td><input type="time" aria-label="Jam selesai Coal Unloaded" value="'+escBarge(_u.time2||'')+'" oninput="updateBargeUnload(\'time2\',this.value)" onchange="updateBargeUnload(\'time2\',this.value)"></td><td class="un">WITA</td></tr>';
     return;
    }
    if(ty==='barge'){
@@ -2064,10 +2070,10 @@ window.downloadPosterPNG=downloadPosterPNG;
 const BARGE_KEY='cfpp_coal_barge_status_v1';
 const BARGE_TYPES=[['unloading','UNLOADING'],['anchorage','ANCHORAGE'],['sailing','SAILING']];
 const _bg=c=>({name:'',cargo:'GAR '+c,ton:''});
-let bargeData={date:'2026-12-05',time:'08:11',unload:{ton:'21955,05',date:'2026-12-04',time:''},unloading:[2800,4200].map(_bg),anchorage:[3200,4200].map(_bg),sailing:[2800,3200,4200,4200,4200].map(_bg)};
+let bargeData={date:'2026-12-05',time:'08:11',unload:{ton:'21955,05',date:'2026-12-04',time:'',date2:'',time2:''},unloading:[2800,4200].map(_bg),anchorage:[3200,4200].map(_bg),sailing:[2800,3200,4200,4200,4200].map(_bg)};
 const BD0=JSON.stringify(bargeData);
 function escBarge(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function loadBarges(){try{const d=JSON.parse(localStorage.getItem(BARGE_KEY)||'null');if(d&&typeof d==='object'){bargeData.date=String(d.date||'');bargeData.time=String(d.time||'');{const u=(d.unload&&typeof d.unload==='object')?d.unload:{};bargeData.unload={ton:String(u.ton||''),date:String(u.date||String(u.from||'').slice(0,10)),time:String(u.time||'')}}BARGE_TYPES.forEach(([k])=>bargeData[k]=Array.isArray(d[k])?d[k]:[])}}catch(e){}}
+function loadBarges(){try{const d=JSON.parse(localStorage.getItem(BARGE_KEY)||'null');if(d&&typeof d==='object'){bargeData.date=String(d.date||'');bargeData.time=String(d.time||'');{const u=(d.unload&&typeof d.unload==='object')?d.unload:{};bargeData.unload={ton:String(u.ton||''),date:String(u.date||String(u.from||'').slice(0,10)),time:String(u.time||''),date2:String(u.date2||''),time2:String(u.time2||'')}}BARGE_TYPES.forEach(([k])=>bargeData[k]=Array.isArray(d[k])?d[k]:[])}}catch(e){}}
 function saveBarges(){try{localStorage.setItem(BARGE_KEY,JSON.stringify(bargeData))}catch(e){console.warn('Penyimpanan lokal tidak tersedia:',e)}renderBarges()}
 function tonBarge(v){const n=Number(String(v??'').replace(/[^0-9.-]/g,''));return Number.isFinite(n)&&n>0?n.toLocaleString('id-ID')+' ton':'-'}
 function syncBargeDateTimeFromInputs(){const d=document.querySelector('.barge-date-row input[type=date]');const t=document.querySelector('.barge-time-row input[type=time]');if(d&&d.value!==bargeData.date)bargeData.date=String(d.value||'');if(t&&t.value!==bargeData.time)bargeData.time=String(t.value||'');try{localStorage.setItem(BARGE_KEY,JSON.stringify(bargeData))}catch(e){}}
@@ -2076,9 +2082,9 @@ function bargeGarParts(arr){const m=new Map();let none=0;(arr||[]).forEach(x=>{c
 function bargeGarHtml(arr){const p=bargeGarParts(arr);return '<div class="barge-gar">'+(p.length?p.map(([k,n])=>'<span class="gar-chip">'+escBarge(k)+'<b>\u00d7'+n+'</b></span>').join(''):'<span class="gar-none">\u2013</span>')+'</div>'}
 function renderBarges(){renderUnloaded();syncBargeDateDisplay();const grid=document.getElementById('bargeStatusGrid');if(!grid)return;const _cards=BARGE_TYPES.map(([k,label])=>{const a=bargeData[k]||[];return '<div class="barge-card '+(k==='anchorage'?'anchor':k==='sailing'?'sailing':'')+'"><div class="barge-card-head"><div class="barge-card-title">'+label+'</div></div><div class="barge-total-only">'+a.length+'<small> kapal</small></div>'+bargeGarHtml(a)+'</div>'});grid.innerHTML=_cards.join('')}
 function fmtBargeDT(v){const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(v||''));return m?m[3]+'/'+m[2]+'/'+m[1]+' '+m[4]+'.'+m[5]:''}
-function renderUnloaded(){const g=document.getElementById('unloadStatusGrid');if(!g)return;const u=bargeData.unload||{};const n=ev(u.ton);const has=String(u.ton||'').trim()!==''&&Number.isFinite(n);g.innerHTML='<div class="barge-card unload"><div class="barge-total-only">'+(has?n.toLocaleString('id-ID',{maximumFractionDigits:2}):'-')+'<small> ton</small></div></div>';const de=document.getElementById('unloadPosterDate');if(de){const tm=u.time?(String(u.time).replace(':','.')+' WITA'):'';const parts=[];if(u.date)parts.push('▣  '+showDate(u.date));if(tm)parts.push((u.date?'':'▣  ')+tm);de.textContent=parts.length?parts.join('  |  '):'Belum diisi';if(de.parentElement)de.parentElement.classList.toggle('has-time',!!tm)}}
+function renderUnloaded(){const g=document.getElementById('unloadStatusGrid');if(!g)return;const u=bargeData.unload||{};const n=ev(u.ton);const has=String(u.ton||'').trim()!==''&&Number.isFinite(n);g.innerHTML='<div class="barge-card unload"><div class="barge-total-only">'+(has?n.toLocaleString('id-ID',{maximumFractionDigits:2}):'-')+'<small> ton</small></div></div>';const de=document.getElementById('unloadPosterDate');if(de){const ln=(lb,d,t)=>{const a=[];if(d)a.push(showDate(d));if(t)a.push(String(t).replace(':','.')+' WITA');return a.length?(lb?lb+' ':'')+'▣  '+a.join('  |  '):''};const two=!!(u.date2||u.time2);const l1=ln(two?'Mulai':'',u.date,u.time),l2=two?ln('Selesai',u.date2,u.time2):'';const ls=[l1,l2].filter(Boolean);de.innerHTML=ls.length?ls.map(x=>'<span class="ul">'+x+'</span>').join(''):'Belum diisi';if(de.parentElement)de.parentElement.classList.toggle('has-time',!!(u.time||u.time2||two))}}
 function fixUnloadTon(el){const t=String(el.value||'').trim();if(!t){el.classList.remove('bad');return}const v=ev(t);if(Number.isFinite(v)&&v>=0){el.classList.remove('bad');el.value=numStr(v);updateBargeUnload('ton',el.value)}else el.classList.add('bad')}
-function updateBargeUnload(f,v){if(!bargeData.unload)bargeData.unload={ton:'',date:'',time:''};bargeData.unload[f]=String(v||'');saveBarges()}
+function updateBargeUnload(f,v){if(!bargeData.unload)bargeData.unload={ton:'',date:'',time:'',date2:'',time2:''};bargeData.unload[f]=String(v||'');saveBarges()}
 function renderBargeEditor(){const el=document.getElementById('bargeEditorBody');if(!el)return;el.innerHTML=BARGE_TYPES.map(([k,label])=>'<div class="barge-editor-group"><div class="barge-editor-title"><span>'+label+' • '+bargeData[k].length+' kapal</span><button class="barge-add" type="button" onclick="addBarge(\''+k+'\')">＋ Tambah Kapal</button></div>'+(bargeData[k].length?bargeData[k].map((x,i)=>'<div class="barge-edit-row"><input aria-label="Nama kapal" placeholder="Nama kapal" value="'+escBarge(x.name)+'" oninput="updateBarge(\''+k+'\','+i+',\'name\',this.value)"><input aria-label="Jenis muatan" placeholder="Coal GAR 4200" value="'+escBarge(x.cargo)+'" oninput="updateBarge(\''+k+'\','+i+',\'cargo\',this.value)"><input aria-label="Tonase" inputmode="decimal" placeholder="7500" value="'+escBarge(x.ton)+'" oninput="updateBarge(\''+k+'\','+i+',\'ton\',this.value)"><button class="barge-remove" type="button" onclick="removeBarge(\''+k+'\','+i+')" title="Hapus kapal">✕</button></div>').join(''):'<div class="barge-empty">Belum ada kapal. Klik Tambah Kapal.</div>')+'</div>').join('')}
 function openBargeEditor(){renderBargeEditor()}
 function closeBargeEditor(){}
