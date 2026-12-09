@@ -1169,6 +1169,13 @@ body.poster-a4 .notes-text .note-row>span:last-child{font-weight:600!important}
  .nx-cf .cf-figure{font-size:28px!important;margin-bottom:4px!important}
  .nx-cf-tile{padding-left:9px!important;padding-right:9px!important}
 }
+#unloadPosterDate .ul2{font-size:11.5px;letter-spacing:-.02em}
+.nx-unl{container-type:inline-size}
+@media screen and (min-width:701px){#unloadPosterDate .ul2{font-size:min(11.5px,4.5cqw)!important}}
+@media (max-width:850px){body.inp-open{overflow:hidden!important;overscroll-behavior:none}}
+.inp-scroll{overscroll-behavior:contain;overflow-anchor:none}
+body.poster-a4 #unloadPosterDate .ul2{font-size:9px!important}
+@media print{#unloadPosterDate .ul2{font-size:9px!important}}
 </style>
 </head>
 <body>
@@ -1981,7 +1988,8 @@ window.delCemsNote=(k,i)=>{if(Array.isArray(X[k]))X[k].splice(i,1);build();setKb
 window.addNote=()=>{X.notes_extra.push('');build();setKb();renderReport();const a=host.querySelectorAll('input[data-kind=xn]'),l=a[a.length-1];if(l){l.focus();l.scrollIntoView({block:'center'})}};
 window.delNote=i=>{X.notes_extra.splice(i,1);build();setKb();renderReport()};
 
-host.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.k){apply(e.target);renderReport()}});
+let _rrq=0;const rrSoon=()=>{if(_rrq)return;_rrq=requestAnimationFrame(()=>{_rrq=0;renderReport()})};
+host.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.k){apply(e.target);rrSoon()}});
 host.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.k){apply(e.target);renderReport()}});
 host.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.k)setTimeout(renderReport,0)});
 host.addEventListener('focusin',e=>{const el=e.target;if(el.dataset&&/^(num|na|opt)$/.test(el.dataset.kind))setTimeout(()=>el.select(),0)});
@@ -2083,7 +2091,7 @@ function bargeGarParts(arr){const m=new Map();let none=0;(arr||[]).forEach(x=>{c
 function bargeGarHtml(arr){const p=bargeGarParts(arr);return '<div class="barge-gar">'+(p.length?p.map(([k,n])=>'<span class="gar-chip">'+escBarge(k)+'<b>\u00d7'+n+'</b></span>').join(''):'<span class="gar-none">\u2013</span>')+'</div>'}
 function renderBarges(){renderUnloaded();syncBargeDateDisplay();const grid=document.getElementById('bargeStatusGrid');if(!grid)return;const _cards=BARGE_TYPES.map(([k,label])=>{const a=bargeData[k]||[];return '<div class="barge-card '+(k==='anchorage'?'anchor':k==='sailing'?'sailing':'')+'"><div class="barge-card-head"><div class="barge-card-title">'+label+'</div></div><div class="barge-total-only">'+a.length+'<small> kapal</small></div>'+bargeGarHtml(a)+'</div>'});grid.innerHTML=_cards.join('')}
 function fmtBargeDT(v){const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(v||''));return m?m[3]+'/'+m[2]+'/'+m[1]+' '+m[4]+'.'+m[5]:''}
-function renderUnloaded(){const g=document.getElementById('unloadStatusGrid');if(!g)return;const u=bargeData.unload||{};const n=ev(u.ton);const has=String(u.ton||'').trim()!==''&&Number.isFinite(n);g.innerHTML='<div class="barge-card unload"><div class="barge-total-only">'+(has?n.toLocaleString('id-ID',{maximumFractionDigits:2}):'-')+'<small> ton</small></div></div>';const de=document.getElementById('unloadPosterDate');if(de){const sg=(d,t)=>{const a=[];if(d)a.push(showDate(d));if(t)a.push(String(t).replace(':','.')+' WITA');return a.join('  |  ')};const two=!!(u.date2||u.time2);const a1=sg(u.date,u.time),a2=two?sg(u.date2,u.time2):'';let h='';if(two){h='<span class="ul">'+a1+'  -</span><span class="ul">'+a2+'</span>'}else if(a1){h='<span class="ul">'+a1+'</span>'}de.innerHTML=h||'Belum diisi';if(de.parentElement)de.parentElement.classList.toggle('has-time',!!(u.time||u.time2||two))}}
+function renderUnloaded(){const g=document.getElementById('unloadStatusGrid');if(!g)return;const u=bargeData.unload||{};const n=ev(u.ton);const has=String(u.ton||'').trim()!==''&&Number.isFinite(n);g.innerHTML='<div class="barge-card unload"><div class="barge-total-only">'+(has?n.toLocaleString('id-ID',{maximumFractionDigits:2}):'-')+'<small> ton</small></div></div>';const de=document.getElementById('unloadPosterDate');if(de){const sg=(d,t)=>{const a=[];if(d)a.push(showDate(d));if(t)a.push(String(t).replace(':','.')+' WITA');return a.join('  |  ')};const two=!!(u.date2||u.time2);const a1=sg(u.date,u.time),a2=two?sg(u.date2,u.time2):'';let h='';if(two){const c=(d,t)=>[d?showDate(d):'',t?String(t).replace(':','.'):''].filter(Boolean).join(' ');h='<span class="ul ul2">'+c(u.date,u.time)+' - '+c(u.date2,u.time2)+'</span>'}else if(a1){h='<span class="ul">'+a1+'</span>'}de.innerHTML=h||'Belum diisi';if(de.parentElement)de.parentElement.classList.toggle('has-time',!!(u.time||u.time2||two))}}
 function fixUnloadTon(el){const t=String(el.value||'').trim();if(!t){el.classList.remove('bad');return}const v=ev(t);if(Number.isFinite(v)&&v>=0){el.classList.remove('bad');el.value=numStr(v);updateBargeUnload('ton',el.value)}else el.classList.add('bad')}
 function updateBargeUnload(f,v){if(!bargeData.unload)bargeData.unload={ton:'',date:'',time:'',date2:'',time2:''};bargeData.unload[f]=String(v||'');saveBarges()}
 function renderBargeEditor(){const el=document.getElementById('bargeEditorBody');if(!el)return;el.innerHTML=BARGE_TYPES.map(([k,label])=>'<div class="barge-editor-group"><div class="barge-editor-title"><span>'+label+' • '+bargeData[k].length+' kapal</span><button class="barge-add" type="button" onclick="addBarge(\''+k+'\')">＋ Tambah Kapal</button></div>'+(bargeData[k].length?bargeData[k].map((x,i)=>'<div class="barge-edit-row"><input aria-label="Nama kapal" placeholder="Nama kapal" value="'+escBarge(x.name)+'" oninput="updateBarge(\''+k+'\','+i+',\'name\',this.value)"><input aria-label="Jenis muatan" placeholder="Coal GAR 4200" value="'+escBarge(x.cargo)+'" oninput="updateBarge(\''+k+'\','+i+',\'cargo\',this.value)"><input aria-label="Tonase" inputmode="decimal" placeholder="7500" value="'+escBarge(x.ton)+'" oninput="updateBarge(\''+k+'\','+i+',\'ton\',this.value)"><button class="barge-remove" type="button" onclick="removeBarge(\''+k+'\','+i+')" title="Hapus kapal">✕</button></div>').join(''):'<div class="barge-empty">Belum ada kapal. Klik Tambah Kapal.</div>')+'</div>').join('')}
